@@ -3,20 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Silky Lotus Music — Vital Spark</title>
-<meta name="description" content="Vital Spark, the debut album from The Silky Lotus Jazz Orchestra. Listen and buy on Bandcamp, or find it on Spotify and Apple Music.">
+<title>Silky Lotus Music</title>
+<meta name="description" content="Silky Lotus Music: albums from The Silky Lotus Jazz Orchestra, Steven Dieckbrader, Max Lotus and Emma Rove. Listen and buy on Bandcamp, or stream on Spotify, Apple Music and Amazon Music.">
 <link rel="icon" href="assets/favicon.ico" sizes="any">
 <link rel="icon" href="assets/favicon-32.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+  :root {
+    --gold: #c9a227;
+    --gold-hi: #d9b34f;
+    --ink: #14161c;
+    --cream: #f5f1e6;
+    --cream-dim: rgba(245,241,230,0.65);
+    --cream-faint: rgba(245,241,230,0.35);
+  }
   * { box-sizing: border-box; }
   body {
     margin: 0;
     font-family: 'Jost', system-ui, sans-serif;
     background: #0f1116;
+    color: var(--cream);
   }
-  a { text-decoration: none; }
+  a { text-decoration: none; color: inherit; }
 
   .page {
     width: 100%;
@@ -24,60 +33,219 @@
     background-image: url('assets/background.png');
     background-size: cover;
     background-position: center bottom;
+    background-attachment: fixed;
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 72px 24px 40px;
+    padding: 40px 24px 40px;
   }
 
-  .cover {
+  .wrap { width: 100%; max-width: 975px; }
+
+  /* ---------- Banner ---------- */
+  .banner {
+    display: block;
     width: 100%;
-    max-width: 440px;
+    height: auto;
+    aspect-ratio: 975 / 180;
+    border-radius: 10px;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.55);
+  }
+
+  /* ---------- Two-column layout ---------- */
+  .main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 320px;
+    gap: 48px;
+    margin-top: 48px;
+    align-items: start;
+  }
+
+  .eyebrow {
+    margin: 0 0 18px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+
+  /* ---------- Catalog grid ---------- */
+  .grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px 22px;
+  }
+
+  .album a { display: block; }
+
+  .art {
+    position: relative;
+    aspect-ratio: 1;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 14px 34px rgba(0,0,0,0.5);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .art::after {
+    content: 'Listen on Bandcamp';
+    position: absolute;
+    inset: auto 0 0 0;
+    padding: 28px 10px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: var(--cream);
+    background: linear-gradient(to top, rgba(10,12,16,0.85), transparent);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .album a:hover .art,
+  .album a:focus-visible .art {
+    transform: translateY(-4px);
+    box-shadow: 0 22px 44px rgba(0,0,0,0.6);
+  }
+  .album a:hover .art::after,
+  .album a:focus-visible .art::after { opacity: 1; }
+  .album a:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; border-radius: 8px; }
+
+  .album .title {
+    margin-top: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+  .album .artist {
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--cream-dim);
+  }
+  .album .kind {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-left: 6px;
+    vertical-align: 2px;
+  }
+
+  .album .subtitle {
+    margin-top: 1px;
+    font-size: 14px;
+    font-style: italic;
+    color: var(--cream);
+    opacity: 0.85;
+  }
+
+  /* ---------- YouTube button ---------- */
+  .youtube {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-top: 40px;
+    padding: 22px 26px;
+    border-radius: 12px;
+    border: 1px solid var(--cream-faint);
+    background: rgba(15,17,22,0.55);
+    backdrop-filter: blur(4px);
+    box-shadow: 0 14px 34px rgba(0,0,0,0.4);
+    transition: all 0.18s ease;
+  }
+  .youtube:hover,
+  .youtube:focus-visible {
+    border-color: rgba(255,0,0,0.65);
+    background: rgba(40,12,14,0.6);
+    transform: translateY(-2px);
+  }
+  .youtube:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+  .yt-logo { width: 64px; height: auto; flex-shrink: 0; }
+  .yt-text { display: flex; flex-direction: column; gap: 4px; flex: 1; }
+  .yt-label {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .yt-desc { font-size: 17px; font-weight: 500; line-height: 1.4; }
+  .yt-arrow {
+    font-size: 22px;
+    color: var(--cream-dim);
+    transition: transform 0.18s ease, color 0.18s ease;
+  }
+  .youtube:hover .yt-arrow { transform: translateX(4px); color: var(--cream); }
+
+  /* ---------- Featured: Vital Spark ---------- */
+  .featured {
+    position: sticky;
+    top: 32px;
+  }
+  .featured .cover {
+    width: 100%;
     border-radius: 10px;
     box-shadow: 0 30px 80px rgba(0,0,0,0.55);
     display: block;
   }
+  .featured h2 {
+    margin: 20px 0 2px;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+  .featured .by {
+    margin: 0;
+    font-size: 15px;
+    color: var(--cream-dim);
+  }
 
   .links {
-    width: 100%;
-    max-width: 360px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    margin-top: 44px;
+    gap: 10px;
+    margin-top: 22px;
   }
 
   .btn {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 16px 24px;
+    padding: 13px 20px;
     border-radius: 8px;
-    font-size: 16px;
+    font-size: 15px;
     transition: all 0.15s ease;
   }
-
   .btn-primary {
-    background: #c9a227;
-    color: #14161c;
+    background: var(--gold);
+    color: var(--ink);
     font-weight: 700;
     letter-spacing: 0.02em;
   }
-  .btn-primary:hover { background: #d9b34f; }
-
+  .btn-primary:hover { background: var(--gold-hi); }
   .btn-outline {
     background: transparent;
-    border: 1px solid rgba(245,241,230,0.35);
-    color: #f5f1e6;
+    border: 1px solid var(--cream-faint);
+    color: var(--cream);
     font-weight: 500;
-    font-size: 15px;
-    padding: 14px 24px;
+    font-size: 14px;
+    padding: 11px 20px;
   }
   .btn-outline:hover {
     border-color: rgba(245,241,230,0.7);
     background: rgba(245,241,230,0.06);
   }
 
+  /* ---------- Footer ---------- */
   .spacer { flex-grow: 1; min-height: 56px; }
 
   .footer {
@@ -87,36 +255,152 @@
     gap: 14px;
     padding-top: 48px;
   }
-
   .footer img {
     width: 90px;
     height: 90px;
     border-radius: 50%;
     opacity: 0.9;
   }
-
   .footer .line {
     font-size: 18px;
-    color: rgba(245,241,230,0.65);
+    color: var(--cream-dim);
     text-align: center;
     letter-spacing: 0.02em;
   }
+  .footer a.line { text-decoration: underline; }
 
-  .footer a.line {
-    text-decoration: underline;
+  /* ---------- Responsive ---------- */
+  @media (max-width: 860px) {
+    .main {
+      grid-template-columns: 1fr;
+      gap: 56px;
+    }
+    .featured {
+      position: static;
+      order: -1;              /* Vital Spark first on small screens */
+      max-width: 360px;
+      width: 100%;
+      justify-self: center;
+    }
+  }
+  @media (max-width: 560px) {
+    .page { padding-top: 20px; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 16px; }
+    .album .title { font-size: 15px; }
+    .youtube { gap: 16px; padding: 18px; }
+    .yt-logo { width: 48px; }
+    .yt-desc { font-size: 15px; }
+    .yt-arrow { display: none; }
   }
 </style>
 </head>
 <body>
 <div class="page">
+  <div class="wrap">
 
-  <img class="cover" src="assets/vital-spark-cover.png" alt="Vital Spark — The Silky Lotus Jazz Orchestra">
+    <a href="https://silkylotus.bandcamp.com/music" target="_blank" rel="noopener">
+      <img class="banner" src="assets/bandcamp-banner.png" alt="Silky Lotus Music">
+    </a>
 
-  <div class="links">
-    <a class="btn btn-primary" href="https://silkylotus.bandcamp.com/album/vital-spark" target="_blank" rel="noopener">Listen &amp; Buy on Bandcamp</a>
-    <a class="btn btn-outline" href="https://www.amazon.com/gp/product/B0HKLPWVHX?utm_campaign=website&utm_medium=Email+&utm_source=SendGrid" target="_blank" rel="noopener">Listen on Amazon Music</a>
-    <a class="btn btn-outline" href="https://open.spotify.com/album/6N3sdOyMLMThbl5HZDniv4?uid=49e0d6c56c42de10327f&uri=spotify%3Atrack%3A17SqX78DB5WBwWPnECZLhA" target="_blank" rel="noopener">Listen on Spotify</a>
-    <a class="btn btn-outline" href="https://music.apple.com/us/artist/the-silky-lotus-jazz-orchestra/6814609945" target="_blank" rel="noopener">Listen on Apple Music</a>
+    <div class="main">
+
+      <!-- ===== Catalog ===== -->
+      <section aria-labelledby="catalog-heading">
+        <h2 class="eyebrow" id="catalog-heading">The Catalog</h2>
+        <ul class="grid">
+
+          <li class="album">
+            <a href="https://silkylotus.bandcamp.com/album/highland-hand-pan-prepare-for-peace" target="_blank" rel="noopener">
+              <div class="art"><img src="assets/cover-highland-hand-pan.jpg" alt="Highland Hand Pan: Prepare for Peace album cover" loading="lazy"></div>
+              <div class="title">Highland Hand Pan<span class="kind">New</span></div>
+              <div class="subtitle">Prepare for Peace</div>
+              <div class="artist">Silky Lotus</div>
+            </a>
+          </li>
+
+          <li class="album">
+            <a href="https://silkylotus.bandcamp.com/album/hard-silk" target="_blank" rel="noopener">
+              <div class="art"><img src="assets/cover-hard-silk.jpg" alt="Hard Silk album cover" loading="lazy"></div>
+              <div class="title">Hard Silk</div>
+              <div class="artist">Max Lotus</div>
+            </a>
+          </li>
+
+          <li class="album">
+            <a href="https://silkylotus.bandcamp.com/album/ancestry" target="_blank" rel="noopener">
+              <div class="art"><img src="assets/cover-ancestry.jpg" alt="Ancestry album cover" loading="lazy"></div>
+              <div class="title">Ancestry</div>
+              <div class="artist">Emma Rove</div>
+            </a>
+          </li>
+
+          <li class="album">
+            <a href="https://silkylotus.bandcamp.com/track/the-line-of-them" target="_blank" rel="noopener">
+              <div class="art"><img src="assets/cover-the-line-of-them.jpg" alt="The Line of Them single cover" loading="lazy"></div>
+              <div class="title">The Line of Them<span class="kind">Single</span></div>
+              <div class="artist">Emma Rove</div>
+            </a>
+          </li>
+
+          <li class="album">
+            <a href="https://silkylotus.bandcamp.com/album/turn-with-the-world" target="_blank" rel="noopener">
+              <div class="art"><img src="assets/cover-turn-with-the-world.jpg" alt="Turn With The World album cover" loading="lazy"></div>
+              <div class="title">Turn With The World</div>
+              <div class="artist">Emma Rove</div>
+            </a>
+          </li>
+
+          <li class="album">
+            <a href="https://silkylotus.bandcamp.com/album/hall-of-doors" target="_blank" rel="noopener">
+              <div class="art"><img src="assets/cover-hall-of-doors.jpg" alt="Hall of Doors album cover" loading="lazy"></div>
+              <div class="title">Hall of Doors</div>
+              <div class="artist">Steven Dieckbrader</div>
+            </a>
+          </li>
+
+          <!-- ===== Template for the next release (newest goes first in the list) =====
+
+          <li class="album">
+            <a href="https://silkylotus.bandcamp.com/album/SLUG" target="_blank" rel="noopener">
+              <div class="art"><img src="assets/cover-SLUG.jpg" alt="TITLE album cover" loading="lazy"></div>
+              <div class="title">TITLE</div>
+              <div class="artist">ARTIST</div>
+            </a>
+          </li>
+          -->
+
+        </ul>
+
+        <!-- ===== YouTube channel ===== -->
+        <a class="youtube" href="https://www.youtube.com/@SilkyLotusMusic" target="_blank" rel="noopener">
+          <svg class="yt-logo" viewBox="0 0 28 20" aria-hidden="true">
+            <path fill="#FF0000" d="M27.4 3.1A3.5 3.5 0 0 0 24.9.6C22.7 0 14 0 14 0S5.3 0 3.1.6A3.5 3.5 0 0 0 .6 3.1C0 5.3 0 10 0 10s0 4.7.6 6.9a3.5 3.5 0 0 0 2.5 2.5C5.3 20 14 20 14 20s8.7 0 10.9-.6a3.5 3.5 0 0 0 2.5-2.5C28 14.7 28 10 28 10s0-4.7-.6-6.9Z"/>
+            <path fill="#FFFFFF" d="M11.2 14.3 18.5 10l-7.3-4.3v8.6Z"/>
+          </svg>
+          <span class="yt-text">
+            <span class="yt-label">YouTube &middot; @SilkyLotusMusic</span>
+            <span class="yt-desc">Music and videos with Emma Rove, Chopper and Crumble, Trash Can Spiders, and more.</span>
+          </span>
+          <span class="yt-arrow" aria-hidden="true">&rarr;</span>
+        </a>
+      </section>
+
+      <!-- ===== Featured: Vital Spark ===== -->
+      <aside class="featured" aria-labelledby="featured-heading">
+        <p class="eyebrow">Featured Album</p>
+        <img class="cover" src="assets/vital-spark-cover.png" alt="Vital Spark — The Silky Lotus Jazz Orchestra">
+        <h2 id="featured-heading">Vital Spark</h2>
+        <p class="by">The Silky Lotus Jazz Orchestra</p>
+
+        <div class="links">
+          <a class="btn btn-primary" href="https://silkylotus.bandcamp.com/album/vital-spark" target="_blank" rel="noopener">Listen &amp; Buy on Bandcamp</a>
+          <a class="btn btn-outline" href="https://www.amazon.com/gp/product/B0HKLPWVHX?utm_campaign=website&utm_medium=Email+&utm_source=SendGrid" target="_blank" rel="noopener">Listen on Amazon Music</a>
+          <a class="btn btn-outline" href="https://open.spotify.com/album/6N3sdOyMLMThbl5HZDniv4?uid=49e0d6c56c42de10327f&uri=spotify%3Atrack%3A17SqX78DB5WBwWPnECZLhA" target="_blank" rel="noopener">Listen on Spotify</a>
+          <a class="btn btn-outline" href="https://music.apple.com/us/artist/the-silky-lotus-jazz-orchestra/6814609945" target="_blank" rel="noopener">Listen on Apple Music</a>
+        </div>
+      </aside>
+
+    </div>
   </div>
 
   <div class="spacer"></div>
